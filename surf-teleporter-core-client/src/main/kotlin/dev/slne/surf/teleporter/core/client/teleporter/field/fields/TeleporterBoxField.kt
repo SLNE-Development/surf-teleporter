@@ -9,7 +9,7 @@ class TeleporterBoxField(
     height: Double,
 ) : TeleporterField<TeleporterBox> {
     override val fieldName: String = "teleporter_box"
-    override val fieldDisplayName: String = "Bounding Box"
+    override val displayNameKey: String = "teleporter.field.box.label"
 
     override val initialValue: TeleporterBox = TeleporterBox(width, length, height)
 
@@ -43,13 +43,9 @@ class TeleporterBoxField(
 
     override fun asString(): String = "${width}x${length}x${height}"
 
-    object WrongSplitSizeResult : TeleporterFieldParseResult({
-        error("Die Größe muss im Format 'Breite x Länge x Höhe' angegeben werden.")
-    })
+    object WrongSplitSizeResult : TeleporterFieldParseResult("teleporter.field.box.wrong-format")
 
-    object ArgumentsNotParsableResult : TeleporterFieldParseResult({
-        error("Die angegebenen Werte konnten nicht in Zahlen umgewandelt werden.")
-    })
+    object ArgumentsNotParsableResult : TeleporterFieldParseResult("teleporter.field.box.not-a-number")
 }
 
 data class TeleporterBox(

@@ -14,13 +14,15 @@ import dev.slne.surf.teleporter.dialogs.crud.view.TeleporterListDialog
 import io.papermc.paper.registry.data.dialog.ActionButton
 
 object TeleporterMainDialog {
-    fun createDialog() = dialog {
+    fun createDialog(language: String) = dialog {
+        val texts = TeleporterDialogTexts(language)
+
         base {
-            title(TeleporterDialogTexts.dialogTitle)
+            title(texts.dialogTitle)
 
             body {
                 plainMessage(
-                    TeleporterDialogTexts.mainBody(TeleporterService.teleporterCount),
+                    texts.mainBody(TeleporterService.teleporterCount),
                     TeleporterDialogTexts.BODY_WIDTH
                 )
             }
@@ -28,36 +30,42 @@ object TeleporterMainDialog {
 
         type {
             multiAction {
-                action(createTeleporterButton())
-                action(showPadsButton())
-                exitAction(exitButton())
+                action(createTeleporterButton(language, texts.buttons))
+                action(showPadsButton(language, texts.buttons))
+                exitAction(exitButton(texts.buttons))
             }
         }
     }
 
-    private fun createTeleporterButton(): ActionButton = actionButton {
-        label(TeleporterButtonTexts.createTeleporterLabel)
-        tooltip(TeleporterButtonTexts.createTeleporterTooltip)
+    private fun createTeleporterButton(
+        language: String,
+        buttons: TeleporterButtonTexts
+    ): ActionButton = actionButton {
+        label(buttons.createTeleporterLabel)
+        tooltip(buttons.createTeleporterTooltip)
         action {
             playerCallback {
-                it.showDialog(TeleporterCreateDialog.createDialog(it))
+                it.showDialog(TeleporterCreateDialog.createDialog(language, it))
             }
         }
     }
 
-    internal fun showPadsButton(): ActionButton = actionButton {
-        label(TeleporterButtonTexts.showTeleportersLabel)
-        tooltip(TeleporterButtonTexts.showTeleportersTooltip)
+    internal fun showPadsButton(
+        language: String,
+        buttons: TeleporterButtonTexts
+    ): ActionButton = actionButton {
+        label(buttons.showTeleportersLabel)
+        tooltip(buttons.showTeleportersTooltip)
         action {
             playerCallback {
-                it.showDialog(TeleporterListDialog.createDialog())
+                it.showDialog(TeleporterListDialog.createDialog(language))
             }
         }
     }
 
-    private fun exitButton(): ActionButton = actionButton {
-        label(TeleporterButtonTexts.closeLabel)
-        tooltip(TeleporterButtonTexts.cancelTooltip)
+    private fun exitButton(buttons: TeleporterButtonTexts): ActionButton = actionButton {
+        label(buttons.closeLabel)
+        tooltip(buttons.cancelTooltip)
         action {
             playerCallback {
                 it.closeDialog()

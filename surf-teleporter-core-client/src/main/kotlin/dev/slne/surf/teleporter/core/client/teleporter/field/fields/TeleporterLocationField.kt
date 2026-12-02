@@ -1,14 +1,17 @@
 package dev.slne.surf.teleporter.core.client.teleporter.field.fields
 
+import dev.slne.surf.api.core.messages.Colors
+import dev.slne.surf.teleporter.core.client.i18n.TeleporterTranslations
 import dev.slne.surf.teleporter.core.client.platform.TeleporterPlatform
 import dev.slne.surf.teleporter.core.client.teleporter.TeleporterPosition
 import dev.slne.surf.teleporter.core.client.teleporter.field.TeleporterField
 import dev.slne.surf.teleporter.core.client.teleporter.field.TeleporterFieldParseResult
 import dev.slne.surf.teleporter.core.client.teleporter.field.TeleporterInputs
+import net.kyori.adventure.text.Component
 
 class TeleporterLocationField(
     override val fieldName: String,
-    override val fieldDisplayName: String,
+    override val displayNameKey: String,
     override val initialValue: TeleporterPosition
 ) : TeleporterField<TeleporterPosition> {
 
@@ -17,7 +20,7 @@ class TeleporterLocationField(
         private set
 
     override fun parse(value: String): TeleporterFieldParseResult {
-        val location = TeleporterInputs.parseLocation(value) ?: return WrongFormatResult(fieldName)
+        val location = TeleporterInputs.parseLocation(value) ?: return WrongFormatResult(this)
 
         val worldKey = TeleporterPlatform.findWorldKey(location.worldName)
             ?: return WorldNotFoundResult(location.worldName)
@@ -48,19 +51,19 @@ class TeleporterLocationField(
 
     class WorldNotFoundResult(
         private val worldName: String
-    ) : TeleporterFieldParseResult({
-        error("Die Welt ")
-        variableValue(worldName)
-        error(" wurde nicht gefunden.")
-    })
+    ) : TeleporterFieldParseResult("teleporter.field.location.world-not-found") {
+        override fun message(language: String): Component =
+            TeleporterTranslations.translate(language, key!!, "world" to worldName)
+    }
 
     class WrongFormatResult(
-        private val fieldName: String
-    ) : TeleporterFieldParseResult({
-        error("Die Position für das Feld ")
-        variableValue(fieldName)
-        error(" muss im Format ")
-        variableValue("Welt, X, Y, Z, Yaw, Pitch")
-        error(" angegeben werden.")
-    })
+        private val field: TeleporterField<*>
+    ) : TeleporterFieldParseResult("teleporter.field.location.wrong-format") {
+        override fun message(language: String): Component =
+            TeleporterTranslations.translate(
+                language,
+                key!!,
+                "field" to field.displayName(language).colorIfAbsent(Colors.VARIABLE_VALUE)
+            )
+    }
 }

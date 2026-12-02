@@ -35,13 +35,13 @@ class Teleporter(
 
     val originLocationField = TeleporterLocationField(
         fieldName = "teleporter_origin_location",
-        fieldDisplayName = "Startort",
+        displayNameKey = "teleporter.field.origin.label",
         initialValue = originLocation
     )
 
     val targetLocationField = TeleporterLocationField(
         fieldName = "teleporter_target_location",
-        fieldDisplayName = "Zielort",
+        displayNameKey = "teleporter.field.target.label",
         initialValue = targetLocation
     )
 

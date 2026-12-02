@@ -16,71 +16,87 @@ import dev.slne.surf.teleporter.teleporter.toLocation
 import io.papermc.paper.dialog.Dialog
 
 object TeleporterInfoDialog {
-    fun createDialog(teleporter: Teleporter): Dialog = dialog {
+    fun createDialog(language: String, teleporter: Teleporter): Dialog = dialog {
+        val texts = TeleporterDialogTexts(language)
+
         base {
-            title(TeleporterDialogTexts.infoTitle(teleporter))
+            title(texts.infoTitle(teleporter))
 
             body {
                 plainMessage(
-                    TeleporterDialogTexts.infoBody(teleporter),
+                    texts.infoBody(teleporter),
                     TeleporterDialogTexts.BODY_WIDTH
                 )
             }
         }
         type {
             multiAction {
-                action(teleportButton(teleporter))
-                action(editButton(teleporter))
-                action(deleteButton(teleporter))
+                action(teleportButton(language, texts.buttons, teleporter))
+                action(editButton(language, texts.buttons, teleporter))
+                action(deleteButton(language, texts.buttons, teleporter))
 
                 columns(TeleporterDialogTexts.INFO_COLUMNS)
-                exitAction(backButton())
+                exitAction(backButton(language, texts.buttons))
             }
         }
     }
 
-    private fun backButton() = actionButton {
-        label(TeleporterButtonTexts.backLabel)
-        tooltip(TeleporterButtonTexts.cancelTooltip)
+    private fun backButton(language: String, buttons: TeleporterButtonTexts) = actionButton {
+        label(buttons.backLabel)
+        tooltip(buttons.cancelTooltip)
         action {
             playerCallback {
-                it.showDialog(TeleporterListDialog.createDialog())
+                it.showDialog(TeleporterListDialog.createDialog(language))
             }
         }
     }
 
-    private fun deleteButton(teleporter: Teleporter) = actionButton {
-        label(TeleporterButtonTexts.deleteLabel)
-        tooltip(TeleporterButtonTexts.deleteTooltip)
+    private fun deleteButton(
+        language: String,
+        buttons: TeleporterButtonTexts,
+        teleporter: Teleporter
+    ) = actionButton {
+        label(buttons.deleteLabel)
+        tooltip(buttons.deleteTooltip)
         action {
             playerCallback {
-                it.showDialog(TeleporterDeleteDialog.createDialog(teleporter))
+                it.showDialog(TeleporterDeleteDialog.createDialog(language, teleporter))
             }
         }
     }
 
-    internal fun teleportButton(teleporter: Teleporter) = actionButton {
-        label(TeleporterButtonTexts.teleportLabel)
-        tooltip(TeleporterButtonTexts.teleportTooltip)
+    internal fun teleportButton(
+        language: String,
+        buttons: TeleporterButtonTexts,
+        teleporter: Teleporter
+    ) = actionButton {
+        label(buttons.teleportLabel)
+        tooltip(buttons.teleportTooltip)
         action {
             playerCallback { player ->
                 val origin = teleporter.originLocation.toLocation() ?: return@playerCallback
 
                 player.teleportAsync(origin)
                 player.sendMessage(
-                    TeleporterMessages.teleported(teleporter.name) { createDialog(teleporter) }
+                    TeleporterMessages.teleported(language, teleporter.name) {
+                        createDialog(language, teleporter)
+                    }
                 )
                 player.closeDialog()
             }
         }
     }
 
-    private fun editButton(teleporter: Teleporter) = actionButton {
-        label(TeleporterButtonTexts.editLabel)
-        tooltip(TeleporterButtonTexts.editTooltip)
+    private fun editButton(
+        language: String,
+        buttons: TeleporterButtonTexts,
+        teleporter: Teleporter
+    ) = actionButton {
+        label(buttons.editLabel)
+        tooltip(buttons.editTooltip)
         action {
             playerCallback {
-                it.showDialog(TeleporterEditDialog.createDialog(teleporter))
+                it.showDialog(TeleporterEditDialog.createDialog(language, teleporter))
             }
         }
     }

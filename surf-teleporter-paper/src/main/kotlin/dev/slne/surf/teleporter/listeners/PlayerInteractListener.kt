@@ -1,5 +1,6 @@
 package dev.slne.surf.teleporter.listeners
 
+import dev.slne.surf.teleporter.core.client.i18n.TeleporterTranslations
 import dev.slne.surf.teleporter.core.client.message.TeleporterMessages
 import dev.slne.surf.teleporter.core.client.teleporter.TeleporterService
 import dev.slne.surf.teleporter.dialogs.crud.view.TeleporterInfoDialog
@@ -25,8 +26,11 @@ object PlayerInteractListener : Listener {
 
         val porter = padAtBlock ?: padAbove ?: return
 
+        val language = TeleporterTranslations.language(player)
         player.sendMessage(
-            TeleporterMessages.teleporterAtBlock { TeleporterInfoDialog.createDialog(porter) }
+            TeleporterMessages.teleporterAtBlock(language) {
+                TeleporterInfoDialog.createDialog(language, porter)
+            }
         )
 
         event.isCancelled = true

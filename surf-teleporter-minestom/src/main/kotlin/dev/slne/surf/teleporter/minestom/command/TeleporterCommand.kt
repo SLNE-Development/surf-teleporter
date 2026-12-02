@@ -6,6 +6,7 @@ import dev.slne.surf.api.minestom.command.dsl.booleanArgument
 import dev.slne.surf.api.minestom.command.dsl.commandTree
 import dev.slne.surf.api.minestom.command.dsl.literalArgument
 import dev.slne.surf.api.minestom.command.dsl.playerExecutor
+import dev.slne.surf.teleporter.core.client.i18n.TeleporterTranslations
 import dev.slne.surf.teleporter.core.client.message.TeleporterMessages
 import dev.slne.surf.teleporter.core.client.permission.TeleporterPermissions
 import dev.slne.surf.teleporter.core.client.teleporter.TeleporterService
@@ -40,7 +41,10 @@ fun teleporterCommand() = commandTree("teleporter") {
                 TeleporterService.registerTeleporters()
 
                 sender.sendMessage(
-                    TeleporterMessages.reloaded(TeleporterService.teleporterCount)
+                    TeleporterMessages.reloaded(
+                        TeleporterTranslations.language(sender),
+                        TeleporterService.teleporterCount
+                    )
                 )
             }
         }
@@ -48,9 +52,10 @@ fun teleporterCommand() = commandTree("teleporter") {
 
     blockPositionArgument(TELEPORTER_LOCATION_ARGUMENT, optional = true) {
         playerExecutor { player, arguments ->
+            val language = TeleporterTranslations.language(player)
             val teleporterLocation = arguments.getOptional<Vec>(TELEPORTER_LOCATION_ARGUMENT)
             if (teleporterLocation == null) {
-                player.showDialog(TeleporterMainDialog.createDialog())
+                player.showDialog(TeleporterMainDialog.createDialog(language))
                 return@playerExecutor
             }
 
@@ -63,11 +68,13 @@ fun teleporterCommand() = commandTree("teleporter") {
 
             if (teleporter == null) {
                 player.sendMessage(
-                    TeleporterMessages.noTeleporterAtBlock { TeleporterListDialog.createDialog() }
+                    TeleporterMessages.noTeleporterAtBlock(language) {
+                        TeleporterListDialog.createDialog(language)
+                    }
                 )
                 return@playerExecutor
             }
-            player.showDialog(TeleporterInfoDialog.createDialog(teleporter))
+            player.showDialog(TeleporterInfoDialog.createDialog(language, teleporter))
         }
     }
 }

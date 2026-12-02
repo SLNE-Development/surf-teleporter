@@ -16,37 +16,41 @@ import dev.slne.surf.teleporter.dialogs.crud.TeleporterCreateDialog
 import io.papermc.paper.dialog.Dialog
 
 object TeleporterListDialog {
-    fun createDialog(): Dialog {
+    fun createDialog(language: String): Dialog {
+        val texts = TeleporterDialogTexts(language)
         val teleporters = TeleporterService.teleporters
 
-        val dialogList = buildPadDialogList(teleporters)
+        val dialogList = buildPadDialogList(language, teleporters)
 
         if (dialogList.isEmpty()) {
             return dialog {
                 base {
-                    title(TeleporterDialogTexts.dialogTitle)
+                    title(texts.dialogTitle)
 
                     body {
                         plainMessage(
-                            TeleporterDialogTexts.emptyListBody,
+                            texts.emptyListBody,
                             TeleporterDialogTexts.BODY_WIDTH
                         )
                     }
                 }
 
                 type {
-                    confirmation(createButton(), backButton())
+                    confirmation(
+                        createButton(language, texts.buttons),
+                        backButton(language, texts.buttons)
+                    )
                 }
             }
         }
 
         return dialog {
             base {
-                title(TeleporterDialogTexts.dialogTitle)
+                title(texts.dialogTitle)
 
                 body {
                     plainMessage(
-                        TeleporterDialogTexts.listBody(teleporters.size),
+                        texts.listBody(teleporters.size),
                         TeleporterDialogTexts.BODY_WIDTH
                     )
                 }
@@ -57,31 +61,31 @@ object TeleporterListDialog {
                     addAll(dialogList)
                     buttonWidth(TeleporterDialogTexts.LIST_BUTTON_WIDTH)
                     columns(TeleporterDialogTexts.LIST_COLUMNS)
-                    exitAction(backButton())
+                    exitAction(backButton(language, texts.buttons))
                 }
             }
         }
     }
 
-    private fun buildPadDialogList(teleporters: Collection<Teleporter>) =
-        teleporters.map { TeleporterInfoDialog.createDialog(it) }.toObjectSet()
+    private fun buildPadDialogList(language: String, teleporters: Collection<Teleporter>) =
+        teleporters.map { TeleporterInfoDialog.createDialog(language, it) }.toObjectSet()
 
-    private fun backButton() = actionButton {
-        label(TeleporterButtonTexts.backLabel)
-        tooltip(TeleporterButtonTexts.backToMainTooltip)
+    private fun backButton(language: String, buttons: TeleporterButtonTexts) = actionButton {
+        label(buttons.backLabel)
+        tooltip(buttons.backToMainTooltip)
         action {
             playerCallback {
-                it.showDialog(TeleporterMainDialog.createDialog())
+                it.showDialog(TeleporterMainDialog.createDialog(language))
             }
         }
     }
 
-    private fun createButton() = actionButton {
-        label(TeleporterButtonTexts.createFromListLabel)
-        tooltip(TeleporterButtonTexts.createFromListTooltip)
+    private fun createButton(language: String, buttons: TeleporterButtonTexts) = actionButton {
+        label(buttons.createFromListLabel)
+        tooltip(buttons.createFromListTooltip)
         action {
             playerCallback {
-                it.showDialog(TeleporterCreateDialog.createDialog(it))
+                it.showDialog(TeleporterCreateDialog.createDialog(language, it))
             }
         }
     }

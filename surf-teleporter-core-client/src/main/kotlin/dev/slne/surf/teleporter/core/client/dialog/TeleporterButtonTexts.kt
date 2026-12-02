@@ -1,52 +1,50 @@
 package dev.slne.surf.teleporter.core.client.dialog
 
-import dev.slne.surf.api.core.messages.adventure.buildText
+import dev.slne.surf.teleporter.core.client.i18n.TeleporterTranslations
 import net.kyori.adventure.text.Component
 
 /**
- * The labels and tooltips of the buttons the teleporter dialogs offer.
+ * The labels and tooltips of the buttons the teleporter dialogs offer, in the language of the player
+ * the dialog is built for.
+ *
+ * @param language the language the texts are rendered in
  */
-object TeleporterButtonTexts {
-    val createTeleporterLabel: Component = buildText { success("Teleporter erstellen") }
-    val createTeleporterTooltip: Component =
-        buildText { info("Klicke hier, einen Teleporter zu erstellen.") }
+class TeleporterButtonTexts(private val language: String) {
+    val createTeleporterLabel: Component get() = text("create.label")
+    val createTeleporterTooltip: Component get() = text("create.tooltip")
 
-    val showTeleportersLabel: Component = buildText { primary("Teleporter ansehen") }
-    val showTeleportersTooltip: Component =
-        buildText { info("Klicke hier, die existierenden Teleporter anzusehen.") }
+    val showTeleportersLabel: Component get() = text("show-list.label")
+    val showTeleportersTooltip: Component get() = text("show-list.tooltip")
 
-    val closeLabel: Component = buildText { spacer("Schließen") }
-    val cancelTooltip: Component = buildText { info("Klicke hier, um den Vorgang abzubrechen.") }
+    val closeLabel: Component get() = text("close.label")
+    val cancelTooltip: Component get() = text("cancel.tooltip")
 
-    val backLabel: Component = buildText { spacer("Zurück") }
-    val backToMainTooltip: Component =
-        buildText { info("Klicke hier, um zurück zum Hauptmenü zu gelangen.") }
+    val backLabel: Component get() = text("back.label")
+    val backToMainTooltip: Component get() = text("back-to-main.tooltip")
 
-    val createFromListLabel: Component = buildText { success("Teleporter erstellen") }
-    val createFromListTooltip: Component =
-        buildText { info("Klicke hier, um einen Teleporter zu erstellen.") }
-    val createConfirmTooltip: Component =
-        buildText { info("Klicke hier, um den Teleporter zu erstellen.") }
+    val createFromListLabel: Component get() = text("create.label")
+    val createFromListTooltip: Component get() = text("create.tooltip")
+    val createConfirmTooltip: Component get() = text("create-confirm.tooltip")
 
-    val saveLabel: Component = buildText { success("Änderungen speichern") }
-    val saveTooltip: Component = buildText { info("Klicke hier, um die Änderungen zu übernehmen.") }
+    val saveLabel: Component get() = text("save.label")
+    val saveTooltip: Component get() = text("save.tooltip")
 
-    val teleportLabel: Component = buildText { primary("Teleportieren") }
-    val teleportTooltip: Component =
-        buildText { info("Klicke hier, um dich zum Teleporter zu teleportieren.") }
+    val teleportLabel: Component get() = text("teleport.label")
+    val teleportTooltip: Component get() = text("teleport.tooltip")
 
-    val editLabel: Component = buildText { primary("Konfigurieren") }
-    val editTooltip: Component =
-        buildText { info("Klicke hier, um die Einstellungen des Teleporters zu konfigurieren.") }
+    val editLabel: Component get() = text("edit.label")
+    val editTooltip: Component get() = text("edit.tooltip")
 
-    val deleteLabel: Component = buildText { error("Löschen") }
-    val deleteTooltip: Component = buildText { info("Klicke hier, um den Teleporter zu löschen.") }
+    val deleteLabel: Component get() = text("delete.label")
+    val deleteTooltip: Component get() = text("delete.tooltip")
 
-    val viewTeleporterLabel: Component = buildText { spacer("Teleporter ansehen") }
-    val viewTeleporterTooltip: Component =
-        buildText { info("Klicke, um Details des neuen Teleporters zu sehen.") }
+    val viewTeleporterLabel: Component get() = text("view.label")
+    val viewTeleporterTooltip: Component get() = text("view.tooltip")
 
-    val mainMenuTooltip: Component = buildText { info("Klicke, um zum Hauptmenü zurückzukehren.") }
-    val backToInfoTooltip: Component = buildText { info("Zurück zur Teleporter-Ansicht.") }
-    val backToListTooltip: Component = buildText { info("Zurück zur Teleporter-Übersicht.") }
+    val mainMenuTooltip: Component get() = text("main-menu.tooltip")
+    val backToInfoTooltip: Component get() = text("back-to-info.tooltip")
+    val backToListTooltip: Component get() = text("back-to-list.tooltip")
+
+    private fun text(name: String) =
+        TeleporterTranslations.translate(language, "${TeleporterTranslations.NAMESPACE}.button.$name")
 }

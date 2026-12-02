@@ -7,7 +7,7 @@ class TeleporterNameField(
     override val initialValue: String
 ) : TeleporterField<String> {
     override val fieldName: String = "teleporter_name"
-    override val fieldDisplayName: String = "Name"
+    override val displayNameKey: String = "teleporter.field.name.label"
 
     @Volatile
     override var currentValue: String = initialValue
@@ -27,7 +27,5 @@ class TeleporterNameField(
 
     override fun asString(): String = currentValue
 
-    object NameBlankResult : TeleporterFieldParseResult({
-        error("Der Name des Teleporters darf nicht leer sein.")
-    })
+    object NameBlankResult : TeleporterFieldParseResult("teleporter.field.name.blank")
 }

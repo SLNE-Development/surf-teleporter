@@ -1,6 +1,9 @@
 package dev.slne.surf.teleporter.core.client.teleporter.field
 
+import dev.slne.surf.api.core.messages.Colors
 import dev.slne.surf.api.core.messages.builder.SurfComponentBuilder
+import dev.slne.surf.teleporter.core.client.i18n.TeleporterTranslations
+import net.kyori.adventure.text.Component
 
 /**
  * A single configurable value of a teleporter, as it is shown and typed in the teleporter dialogs.
@@ -14,9 +17,9 @@ interface TeleporterField<T> {
     val fieldName: String
 
     /**
-     * The name this field is shown to players under.
+     * The full key of the text naming this field for players.
      */
-    val fieldDisplayName: String
+    val displayNameKey: String
 
     /**
      * The value this field started out with.
@@ -29,12 +32,23 @@ interface TeleporterField<T> {
     val currentValue: T
 
     /**
+     * Renders the name this field is shown to players under.
+     *
+     * @param language the language to render in
+     * @return the name
+     */
+    fun displayName(language: String): Component =
+        TeleporterTranslations.translate(language, displayNameKey)
+
+    /**
      * Appends this field's name and current value to [builder].
      *
      * @param builder the builder to append to
+     * @param language the language to render the name in
      */
-    fun appendInfo(builder: SurfComponentBuilder) = builder.append {
-        variableKey("$fieldDisplayName:")
+    fun appendInfo(builder: SurfComponentBuilder, language: String) = builder.append {
+        append(displayName(language).colorIfAbsent(Colors.VARIABLE_KEY))
+        variableKey(":")
         appendSpace()
         variableValue(asString())
     }
