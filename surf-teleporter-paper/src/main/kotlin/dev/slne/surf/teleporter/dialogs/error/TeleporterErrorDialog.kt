@@ -17,43 +17,48 @@ import dev.slne.surf.teleporter.dialogs.crud.TeleporterEditDialog
 
 object TeleporterErrorDialog {
     fun createDialog(
+        language: String,
         type: TeleporterActionType,
         invalidFields: Collection<TeleporterFieldParseResult>,
         teleporter: Teleporter,
     ) = dialog {
+        val texts = TeleporterDialogTexts(language)
+
         base {
-            title(TeleporterDialogTexts.dialogTitle)
+            title(texts.dialogTitle)
 
             body {
                 plainMessage(
-                    TeleporterDialogTexts.errorBody(invalidFields),
+                    texts.errorBody(invalidFields),
                     TeleporterDialogTexts.BODY_WIDTH
                 )
             }
         }
 
         type {
-            notice(backButton(type, teleporter))
+            notice(backButton(language, texts.buttons, type, teleporter))
         }
     }
 
     private fun backButton(
+        language: String,
+        buttons: TeleporterButtonTexts,
         type: TeleporterActionType,
         teleporter: Teleporter,
     ) = actionButton {
-        label(TeleporterButtonTexts.backLabel)
+        label(buttons.backLabel)
         action {
             playerCallback {
                 when (type) {
                     TeleporterActionType.CREATE ->
-                        it.showDialog(TeleporterCreateDialog.createDialog(it, teleporter))
+                        it.showDialog(TeleporterCreateDialog.createDialog(language, it, teleporter))
 
                     TeleporterActionType.EDIT ->
-                        it.showDialog(TeleporterEditDialog.createDialog(teleporter))
+                        it.showDialog(TeleporterEditDialog.createDialog(language, teleporter))
 
                     else -> {
                         it.closeDialog()
-                        it.sendMessage(TeleporterMessages.genericError)
+                        it.sendMessage(TeleporterMessages.genericError(language))
                     }
                 }
             }

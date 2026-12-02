@@ -1,0 +1,69 @@
+# Texts of surf-teleporter (surf-core docs/translations.md §9). Keys: teleporter.<area>.<name>.
+
+# Title every teleporter dialog carries
+teleporter.dialog.title: '<primary><smallcaps>Teleporter</smallcaps></primary>'
+
+# Headers and bodies of the dialogs
+teleporter.dialog.main.body: "<primary><bold><underlined>Main menu</underlined></bold></primary>\n\n<info>{count, plural, one {There is currently } other {There are currently }}</info><var>{count}</var><info>{count, plural, one { teleporter.} other { teleporters.}}</info>"
+teleporter.dialog.list.body: "<primary><bold><underlined>You are in the teleporter overview.</underlined></bold></primary>\n\n<info>{count, plural, one {There is currently } other {There are currently }}</info><var>{count}</var><info>{count, plural, one { teleporter.} other { teleporters.}}</info>"
+teleporter.dialog.list.empty: "<primary><bold><underlined>You are in the teleporter overview.</underlined></bold></primary>\n\n<error>There are no teleporters yet.</error>"
+teleporter.dialog.create.header: '<primary><bold><underlined>You are creating a new teleporter.</underlined></bold></primary>'
+teleporter.dialog.edit.header: '<primary><bold><underlined>You are configuring a teleporter.</underlined></bold></primary>'
+teleporter.dialog.configure.worlds: '<info>These worlds can be used in the configuration:</info>'
+teleporter.dialog.info.header: '<primary><bold><underlined>You are viewing a teleporter.</underlined></bold></primary>'
+teleporter.dialog.delete.header: "<error><bold><underlined>You are about to delete a teleporter permanently!</underlined></bold></error>\n\n<error>Please confirm that this is what you want!</error>"
+teleporter.dialog.values: '<info>These are the current values of the teleporter:</info>'
+teleporter.dialog.error.header: "<error><bold><underlined>Something went wrong!</underlined></bold></error>\n\n<error>The following errors occurred:</error>"
+teleporter.dialog.error.retry: '<error>Please correct your input and try again.</error>'
+teleporter.dialog.success.header: '<success><bold><underlined>Done!</underlined></bold></success>'
+teleporter.dialog.success.created: '<success>The teleporter has been created!</success>'
+teleporter.dialog.success.edited: '<success>Your changes have been saved!</success>'
+teleporter.dialog.success.deleted: '<success>The selected teleporter has been deleted!</success>'
+
+# Names of the values of a teleporter (input labels and value list; plain texts)
+teleporter.field.name.label: 'Name'
+teleporter.field.origin.label: 'Origin'
+teleporter.field.target.label: 'Destination'
+teleporter.field.box.label: 'Bounding box'
+
+# Values typed into the dialogs that could not be read
+teleporter.field.name.blank: '<error>The name of the teleporter must not be empty.</error>'
+teleporter.field.box.wrong-format: '<error>The size must be given as ''width x length x height''.</error>'
+teleporter.field.box.not-a-number: '<error>The values given could not be read as numbers.</error>'
+teleporter.field.location.world-not-found: '<error>The world </error><var>{world}</var><error> was not found.</error>'
+teleporter.field.location.wrong-format: '<error>The position for the field </error><var>{field}</var><error> must be given as </error><var>World, X, Y, Z, Yaw, Pitch</var><error>.</error>'
+
+# Buttons of the dialogs
+teleporter.button.create.label: '<success>Create teleporter</success>'
+teleporter.button.create.tooltip: '<info>Click here to create a teleporter.</info>'
+teleporter.button.create-confirm.tooltip: '<info>Click here to create the teleporter.</info>'
+teleporter.button.show-list.label: '<primary>View teleporters</primary>'
+teleporter.button.show-list.tooltip: '<info>Click here to view the existing teleporters.</info>'
+teleporter.button.close.label: '<spacer>Close</spacer>'
+teleporter.button.cancel.tooltip: '<info>Click here to cancel.</info>'
+teleporter.button.back.label: '<spacer>Back</spacer>'
+teleporter.button.back-to-main.tooltip: '<info>Click here to go back to the main menu.</info>'
+teleporter.button.main-menu.tooltip: '<info>Click to return to the main menu.</info>'
+teleporter.button.back-to-info.tooltip: '<info>Back to the teleporter view.</info>'
+teleporter.button.back-to-list.tooltip: '<info>Back to the teleporter overview.</info>'
+teleporter.button.save.label: '<success>Save changes</success>'
+teleporter.button.save.tooltip: '<info>Click here to apply your changes.</info>'
+teleporter.button.teleport.label: '<primary>Teleport</primary>'
+teleporter.button.teleport.tooltip: '<info>Click here to teleport to the teleporter.</info>'
+teleporter.button.edit.label: '<primary>Configure</primary>'
+teleporter.button.edit.tooltip: '<info>Click here to configure the settings of the teleporter.</info>'
+teleporter.button.delete.label: '<error>Delete</error>'
+teleporter.button.delete.tooltip: '<info>Click here to delete the teleporter.</info>'
+teleporter.button.view.label: '<spacer>View teleporter</spacer>'
+teleporter.button.view.tooltip: '<info>Click to see the details of the new teleporter.</info>'
+
+# Chat messages ({button} is teleporter.message.here, which opens a dialog)
+teleporter.message.here: '<var><underlined>HERE</underlined></var>'
+teleporter.message.no-teleporter: "<error-prefix/><error>There is no teleporter here!</error>\n<error-prefix/><error>Click </error>{button}<error> to see the list of existing teleporters.</error>"
+teleporter.message.no-teleporter-hover: '<info>Click here to see the list of existing teleporters.</info>'
+teleporter.message.teleporter-here: "<error-prefix/><error>There is a teleporter here!</error>\n<error-prefix/><error>Click </error>{button}<error> to view the teleporter!</error>"
+teleporter.message.teleporter-here-hover: '<info>Click here to view the teleporter.</info>'
+teleporter.message.teleported: '<success-prefix/><success>You have been teleported to the teleporter </success><var>{name}</var><success>!</success>'
+teleporter.message.teleported-hover: '<error>Click to view the teleporter.</error>'
+teleporter.message.reloaded: "<success-prefix/><success>The teleporter configuration has been reloaded!</success>\n<success-prefix/><success>Loaded </success><var>{count}</var><success>{count, plural, one { teleporter!} other { teleporters!}}</success>"
+teleporter.message.generic-error: '<error-prefix/><error>Something went wrong!</error>'

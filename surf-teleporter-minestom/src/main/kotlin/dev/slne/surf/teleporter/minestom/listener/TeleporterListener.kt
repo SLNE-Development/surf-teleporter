@@ -4,6 +4,7 @@ import dev.slne.surf.api.minestom.coroutine.minestomScope
 import dev.slne.surf.api.minestom.event.EventRegistrar
 import dev.slne.surf.api.minestom.extension.addListener
 import dev.slne.surf.api.minestom.permission.hasPermission
+import dev.slne.surf.teleporter.core.client.i18n.TeleporterTranslations
 import dev.slne.surf.teleporter.core.client.message.TeleporterMessages
 import dev.slne.surf.teleporter.core.client.permission.TeleporterPermissions
 import dev.slne.surf.teleporter.core.client.sound.playTeleportSound
@@ -77,8 +78,11 @@ object TeleporterListener : EventRegistrar {
 
         val porter = padAtBlock ?: padAbove ?: return
 
+        val language = TeleporterTranslations.language(player)
         player.sendMessage(
-            TeleporterMessages.teleporterAtBlock { TeleporterInfoDialog.createDialog(porter) }
+            TeleporterMessages.teleporterAtBlock(language) {
+                TeleporterInfoDialog.createDialog(language, porter)
+            }
         )
 
         event.isCancelled = true

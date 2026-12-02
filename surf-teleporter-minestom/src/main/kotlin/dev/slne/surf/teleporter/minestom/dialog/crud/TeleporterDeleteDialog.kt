@@ -14,42 +14,56 @@ import dev.slne.surf.teleporter.minestom.dialog.error.TeleporterSuccessDialog
 import net.minestom.server.dialog.Dialog
 
 object TeleporterDeleteDialog {
-    fun createDialog(teleporter: Teleporter): Dialog = dialog {
+    fun createDialog(language: String, teleporter: Teleporter): Dialog = dialog {
+        val texts = TeleporterDialogTexts(language)
+
         base {
-            title(TeleporterDialogTexts.dialogTitle)
+            title(texts.dialogTitle)
 
             body {
                 plainMessage(
-                    TeleporterDialogTexts.deleteBody(teleporter),
+                    texts.deleteBody(teleporter),
                     TeleporterDialogTexts.BODY_WIDTH
                 )
             }
         }
 
         type {
-            confirmation(confirmButton(teleporter), backButton(teleporter))
+            confirmation(
+                confirmButton(language, texts.buttons, teleporter),
+                backButton(language, texts.buttons, teleporter)
+            )
         }
     }
 
-    private fun backButton(teleporter: Teleporter) = actionButton {
-        label(TeleporterButtonTexts.backLabel)
-        tooltip(TeleporterButtonTexts.cancelTooltip)
+    private fun backButton(
+        language: String,
+        buttons: TeleporterButtonTexts,
+        teleporter: Teleporter
+    ) = actionButton {
+        label(buttons.backLabel)
+        tooltip(buttons.cancelTooltip)
         action {
             playerCallback {
-                it.showDialog(TeleporterInfoDialog.createDialog(teleporter))
+                it.showDialog(TeleporterInfoDialog.createDialog(language, teleporter))
             }
         }
     }
 
-    private fun confirmButton(teleporter: Teleporter) = actionButton {
-        label(TeleporterButtonTexts.deleteLabel)
-        tooltip(TeleporterButtonTexts.deleteTooltip)
+    private fun confirmButton(
+        language: String,
+        buttons: TeleporterButtonTexts,
+        teleporter: Teleporter
+    ) = actionButton {
+        label(buttons.deleteLabel)
+        tooltip(buttons.deleteTooltip)
         action {
             playerCallback {
                 TeleporterService.unregisterTeleporter(teleporter)
 
                 it.showDialog(
                     TeleporterSuccessDialog.createDialog(
+                        language,
                         TeleporterActionType.DELETE,
                         null
                     )

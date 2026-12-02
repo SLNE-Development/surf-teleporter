@@ -1,82 +1,48 @@
 package dev.slne.surf.teleporter.core.client.dialog
 
-import dev.slne.surf.api.core.font.toSmallCaps
 import dev.slne.surf.api.core.messages.adventure.appendNewline
 import dev.slne.surf.api.core.messages.adventure.buildText
 import dev.slne.surf.api.core.messages.builder.SurfComponentBuilder
 import dev.slne.surf.teleporter.core.client.appendBullet
+import dev.slne.surf.teleporter.core.client.i18n.TeleporterTranslations
 import dev.slne.surf.teleporter.core.client.teleporter.Teleporter
 import dev.slne.surf.teleporter.core.client.teleporter.field.TeleporterFieldParseResult
 import net.kyori.adventure.text.Component
-import net.kyori.adventure.text.format.TextDecoration
 
 /**
- * Every piece of text the teleporter dialogs are built from.
+ * Every piece of text the teleporter dialogs are built from, in the language of the player the
+ * dialog is built for.
  *
  * Dialogs themselves are platform specific, their wording is not.
+ *
+ * @param language the language the texts are rendered in
  */
-object TeleporterDialogTexts {
+class TeleporterDialogTexts(private val language: String) {
 
     /**
-     * The width every teleporter dialog renders its body with.
+     * The labels and tooltips of the buttons, in the same language.
      */
-    const val BODY_WIDTH = 400
-
-    /**
-     * The number of columns the dialog describing a teleporter renders its buttons in.
-     */
-    const val INFO_COLUMNS = 1
-
-    /**
-     * The number of columns the dialog listing every teleporter renders its entries in.
-     */
-    const val LIST_COLUMNS = 1
-
-    /**
-     * The width of a single entry in the dialog listing every teleporter.
-     */
-    const val LIST_BUTTON_WIDTH = 400
+    val buttons = TeleporterButtonTexts(language)
 
     /**
      * The title every teleporter dialog carries.
      */
-    val dialogTitle: Component = buildText { primary("TELEPORTER".toSmallCaps()) }
+    val dialogTitle: Component get() = text("title")
 
     /**
      * The header of the dialog creating a teleporter.
      */
-    val createHeader: Component = buildText {
-        primary(
-            "Du erstellst gerade einen neuen Teleporter.",
-            TextDecoration.BOLD,
-            TextDecoration.UNDERLINED
-        )
-    }
+    val createHeader: Component get() = text("create.header")
 
     /**
      * The header of the dialog configuring a teleporter.
      */
-    val editHeader: Component = buildText {
-        primary(
-            "Du konfigurierst gerade einen Teleporter.",
-            TextDecoration.BOLD,
-            TextDecoration.UNDERLINED
-        )
-    }
+    val editHeader: Component get() = text("edit.header")
 
     /**
      * The body shown when no teleporter exists yet.
      */
-    val emptyListBody: Component = buildText {
-        primary(
-            "Du befindest dich in der Teleporter-Übersicht.",
-            TextDecoration.BOLD,
-            TextDecoration.UNDERLINED
-        )
-        appendNewline(2)
-
-        error("Es existieren aktuell keine Teleporter.")
-    }
+    val emptyListBody: Component get() = text("list.empty")
 
     /**
      * The body of the teleporter management dialog.
@@ -85,12 +51,7 @@ object TeleporterDialogTexts {
      * @return the body text
      */
     fun mainBody(teleporterCount: Int): Component = buildText {
-        primary("Hauptmenü", TextDecoration.BOLD, TextDecoration.UNDERLINED)
-        appendNewline(2)
-
-        info("Aktuell existieren ")
-        variableValue(teleporterCount)
-        info(" Teleporter.")
+        append(text("main.body", "count" to teleporterCount))
         appendNewline(2)
     }
 
@@ -100,18 +61,7 @@ object TeleporterDialogTexts {
      * @param teleporterCount how many teleporters currently exist
      * @return the body text
      */
-    fun listBody(teleporterCount: Int): Component = buildText {
-        primary(
-            "Du befindest dich in der Teleporter-Übersicht.",
-            TextDecoration.BOLD,
-            TextDecoration.UNDERLINED
-        )
-        appendNewline(2)
-
-        info("Aktuell existieren ")
-        variableValue(teleporterCount)
-        info(" Teleporter.")
-    }
+    fun listBody(teleporterCount: Int): Component = text("list.body", "count" to teleporterCount)
 
     /**
      * The body of the dialogs creating and configuring a teleporter.
@@ -129,7 +79,7 @@ object TeleporterDialogTexts {
         append(header)
         appendNewline(2)
 
-        info("Folgende Welten können zur Konfiguration verwendet werden:")
+        append(text("configure.worlds"))
         appendNewline()
         worldNames.forEachIndexed { index, worldName ->
             appendBullet()
@@ -163,11 +113,7 @@ object TeleporterDialogTexts {
      * @return the body text
      */
     fun infoBody(teleporter: Teleporter): Component = buildText {
-        primary(
-            "Du siehst dir gerade einen Teleporter an.",
-            TextDecoration.BOLD,
-            TextDecoration.UNDERLINED
-        )
+        append(text("info.header"))
         appendNewline(2)
 
         appendTeleporterInformation(teleporter)
@@ -180,14 +126,7 @@ object TeleporterDialogTexts {
      * @return the body text
      */
     fun deleteBody(teleporter: Teleporter): Component = buildText {
-        error(
-            "Du bist dabei einen Teleporter unwiderruflich zu löschen!",
-            TextDecoration.BOLD,
-            TextDecoration.UNDERLINED
-        )
-        appendNewline(2)
-
-        error("Bitte bestätige dein Vorhaben!")
+        append(text("delete.header"))
         appendNewline(2)
 
         appendTeleporterInformation(teleporter)
@@ -200,27 +139,18 @@ object TeleporterDialogTexts {
      * @return the body text
      */
     fun errorBody(invalidFields: Collection<TeleporterFieldParseResult>): Component = buildText {
-        error(
-            "Es ist ein Fehler aufgetreten!",
-            TextDecoration.BOLD,
-            TextDecoration.UNDERLINED
-        )
-        appendNewline(2)
-
-        error("Es sind folgende Fehler aufgetreten:")
+        append(text("error.header"))
         appendNewline(2)
 
         appendCollectionNewLine(
             collection = invalidFields,
             linePrefix = Component.empty()
         ) { field ->
-            buildText {
-                append(field)
-            }
+            field.message(language)
         }
 
         appendNewline(2)
-        error("Bitte korrigiere die Eingaben und versuche es erneut.")
+        append(text("error.retry"))
     }
 
     /**
@@ -231,19 +161,17 @@ object TeleporterDialogTexts {
      * @return the body text
      */
     fun successBody(type: TeleporterActionType, teleporter: Teleporter?): Component = buildText {
-        success(
-            "Der Vorgang wurde erfolgreich abgeschlossen!",
-            TextDecoration.BOLD,
-            TextDecoration.UNDERLINED
-        )
+        append(text("success.header"))
         appendNewline(2)
 
-        success(
-            when (type) {
-                TeleporterActionType.CREATE -> "Der Teleporter wurde erfolgreich erstellt!"
-                TeleporterActionType.EDIT -> "Die Änderungen wurden erfolgreich gespeichert!"
-                TeleporterActionType.DELETE -> "Der ausgewählte Teleporter wurde erfolgreich gelöscht!"
-            }
+        append(
+            text(
+                when (type) {
+                    TeleporterActionType.CREATE -> "success.created"
+                    TeleporterActionType.EDIT -> "success.edited"
+                    TeleporterActionType.DELETE -> "success.deleted"
+                }
+            )
         )
         appendNewline(2)
 
@@ -255,11 +183,11 @@ object TeleporterDialogTexts {
     }
 
     private fun SurfComponentBuilder.appendTeleporterInformation(teleporter: Teleporter) {
-        info("Im Folgenden siehst du die aktuellen Werte des Teleporters:")
+        append(text("values"))
         appendNewline(2)
 
         appendBullet()
-        teleporter.teleporterNameField.appendInfo(this)
+        teleporter.teleporterNameField.appendInfo(this, language)
         appendNewline(2)
 
         appendBullet()
@@ -269,14 +197,43 @@ object TeleporterDialogTexts {
         appendNewline(2)
 
         appendBullet()
-        teleporter.originLocationField.appendInfo(this)
+        teleporter.originLocationField.appendInfo(this, language)
         appendNewline(2)
 
         appendBullet()
-        teleporter.targetLocationField.appendInfo(this)
+        teleporter.targetLocationField.appendInfo(this, language)
         appendNewline(2)
 
         appendBullet()
-        teleporter.boxField.appendInfo(this)
+        teleporter.boxField.appendInfo(this, language)
+    }
+
+    private fun text(name: String, vararg placeholders: Pair<String, Any?>) =
+        TeleporterTranslations.translate(
+            language,
+            "${TeleporterTranslations.NAMESPACE}.dialog.$name",
+            *placeholders
+        )
+
+    companion object {
+        /**
+         * The width every teleporter dialog renders its body with.
+         */
+        const val BODY_WIDTH = 400
+
+        /**
+         * The number of columns the dialog describing a teleporter renders its buttons in.
+         */
+        const val INFO_COLUMNS = 1
+
+        /**
+         * The number of columns the dialog listing every teleporter renders its entries in.
+         */
+        const val LIST_COLUMNS = 1
+
+        /**
+         * The width of a single entry in the dialog listing every teleporter.
+         */
+        const val LIST_BUTTON_WIDTH = 400
     }
 }

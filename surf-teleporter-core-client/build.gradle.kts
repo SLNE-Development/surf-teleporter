@@ -4,6 +4,13 @@ plugins {
     id("dev.slne.surf.api.gradle.core")
 }
 
+dependencies {
+    // The texts (i18n/teleporter) live in this module, which both plugin jars ship; surf-core renders them
+    compileOnly(libs.surf.core.api.common)
+    testImplementation(libs.surf.core.api.common)
+    testImplementation(libs.surf.core.i18n)
+}
+
 publishing {
     repositories {
         slneReleases()

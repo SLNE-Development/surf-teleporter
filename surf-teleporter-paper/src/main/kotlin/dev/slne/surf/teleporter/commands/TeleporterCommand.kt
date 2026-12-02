@@ -5,6 +5,7 @@ import dev.jorel.commandapi.kotlindsl.commandAPICommand
 import dev.jorel.commandapi.kotlindsl.locationArgument
 import dev.jorel.commandapi.kotlindsl.playerExecutor
 import dev.slne.surf.teleporter.commands.subcommands.teleporterReloadCommand
+import dev.slne.surf.teleporter.core.client.i18n.TeleporterTranslations
 import dev.slne.surf.teleporter.core.client.message.TeleporterMessages
 import dev.slne.surf.teleporter.core.client.teleporter.TeleporterService
 import dev.slne.surf.teleporter.dialogs.TeleporterMainDialog
@@ -20,9 +21,10 @@ fun teleporterCommand() = commandAPICommand("teleporter") {
     teleporterReloadCommand()
 
     playerExecutor { player, arguments ->
+        val language = TeleporterTranslations.language(player)
         val teleporterLocation = arguments.getUnchecked<Location>("teleporterLocation")
         if (teleporterLocation == null) {
-            player.showDialog(TeleporterMainDialog.createDialog())
+            player.showDialog(TeleporterMainDialog.createDialog(language))
             return@playerExecutor
         }
         val position = teleporterLocation.toTeleporterPosition() ?: return@playerExecutor
@@ -32,10 +34,12 @@ fun teleporterCommand() = commandAPICommand("teleporter") {
 
         if (teleporter == null) {
             player.sendMessage(
-                TeleporterMessages.noTeleporterAtBlock { TeleporterListDialog.createDialog() }
+                TeleporterMessages.noTeleporterAtBlock(language) {
+                    TeleporterListDialog.createDialog(language)
+                }
             )
             return@playerExecutor
         }
-        player.showDialog(TeleporterInfoDialog.createDialog(teleporter))
+        player.showDialog(TeleporterInfoDialog.createDialog(language, teleporter))
     }
 }

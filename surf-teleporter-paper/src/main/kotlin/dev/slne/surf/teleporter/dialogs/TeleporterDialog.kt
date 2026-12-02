@@ -18,16 +18,19 @@ import org.bukkit.entity.Player
 @Suppress("UnstableApiUsage")
 object TeleporterDialog {
     fun create(
+        language: String,
         teleporter: Teleporter,
         dialogHeader: Component,
         confirmationBuilder: DialogTypeBuilder.DialogConfirmationTypeBuilder.(Teleporter) -> Unit
     ) = dialog {
+        val texts = TeleporterDialogTexts(language)
+
         base {
-            title(TeleporterDialogTexts.dialogTitle)
+            title(texts.dialogTitle)
 
             body {
                 plainMessage(
-                    TeleporterDialogTexts.configureBody(
+                    texts.configureBody(
                         dialogHeader,
                         TeleporterPlatform.worldNames(),
                         teleporter
@@ -36,10 +39,10 @@ object TeleporterDialog {
                 )
             }
 
-            teleporter.teleporterNameField.buildInputField(this)
-            teleporter.originLocationField.buildInputField(this)
-            teleporter.targetLocationField.buildInputField(this)
-            teleporter.boxField.buildInputField(this)
+            teleporter.teleporterNameField.buildInputField(this, language)
+            teleporter.originLocationField.buildInputField(this, language)
+            teleporter.targetLocationField.buildInputField(this, language)
+            teleporter.boxField.buildInputField(this, language)
         }
 
         type {
@@ -50,6 +53,7 @@ object TeleporterDialog {
     }
 
     fun handleConfirmation(
+        language: String,
         player: Player,
         content: DialogResponseView,
         actionType: TeleporterActionType,
@@ -62,6 +66,7 @@ object TeleporterDialog {
         if (results.isNotEmpty()) {
             player.showDialog(
                 TeleporterErrorDialog.createDialog(
+                    language = language,
                     type = actionType,
                     invalidFields = results,
                     teleporter = teleporter
@@ -73,6 +78,7 @@ object TeleporterDialog {
 
         player.showDialog(
             TeleporterSuccessDialog.createDialog(
+                language,
                 actionType,
                 teleporter
             )

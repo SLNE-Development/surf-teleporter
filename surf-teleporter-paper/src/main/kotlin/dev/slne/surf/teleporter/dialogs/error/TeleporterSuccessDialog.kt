@@ -16,13 +16,20 @@ import dev.slne.surf.teleporter.dialogs.crud.view.TeleporterListDialog
 import io.papermc.paper.registry.data.dialog.ActionButton
 
 object TeleporterSuccessDialog {
-    fun createDialog(type: TeleporterActionType, teleporter: Teleporter?) = dialog {
+    fun createDialog(
+        language: String,
+        type: TeleporterActionType,
+        teleporter: Teleporter?
+    ) = dialog {
+        val texts = TeleporterDialogTexts(language)
+        val buttons = texts.buttons
+
         base {
-            title(TeleporterDialogTexts.dialogTitle)
+            title(texts.dialogTitle)
 
             body {
                 plainMessage(
-                    TeleporterDialogTexts.successBody(type, teleporter),
+                    texts.successBody(type, teleporter),
                     TeleporterDialogTexts.BODY_WIDTH
                 )
             }
@@ -31,57 +38,70 @@ object TeleporterSuccessDialog {
         type {
             when (type) {
                 TeleporterActionType.CREATE -> {
-                    confirmation(viewTeleporterButton(teleporter!!), mainMenuButton())
+                    confirmation(
+                        viewTeleporterButton(language, buttons, teleporter!!),
+                        mainMenuButton(language, buttons)
+                    )
                 }
 
                 TeleporterActionType.EDIT -> {
-                    notice(backToInfoButton(teleporter!!))
+                    notice(backToInfoButton(language, buttons, teleporter!!))
                 }
 
                 TeleporterActionType.DELETE -> {
-                    notice(backToListButton())
+                    notice(backToListButton(language, buttons))
                 }
             }
         }
     }
 
-    private fun viewTeleporterButton(teleporter: Teleporter): ActionButton = actionButton {
-        label(TeleporterButtonTexts.viewTeleporterLabel)
-        tooltip(TeleporterButtonTexts.viewTeleporterTooltip)
+    private fun viewTeleporterButton(
+        language: String,
+        buttons: TeleporterButtonTexts,
+        teleporter: Teleporter
+    ): ActionButton = actionButton {
+        label(buttons.viewTeleporterLabel)
+        tooltip(buttons.viewTeleporterTooltip)
         action {
             playerCallback {
-                it.showDialog(TeleporterInfoDialog.createDialog(teleporter))
+                it.showDialog(TeleporterInfoDialog.createDialog(language, teleporter))
             }
         }
     }
 
-    private fun mainMenuButton(): ActionButton = actionButton {
-        label(TeleporterButtonTexts.backLabel)
-        tooltip(TeleporterButtonTexts.mainMenuTooltip)
+    private fun mainMenuButton(language: String, buttons: TeleporterButtonTexts): ActionButton =
+        actionButton {
+            label(buttons.backLabel)
+            tooltip(buttons.mainMenuTooltip)
+            action {
+                playerCallback {
+                    it.showDialog(TeleporterMainDialog.createDialog(language))
+                }
+            }
+        }
+
+    private fun backToInfoButton(
+        language: String,
+        buttons: TeleporterButtonTexts,
+        teleporter: Teleporter
+    ): ActionButton = actionButton {
+        label(buttons.backLabel)
+        tooltip(buttons.backToInfoTooltip)
         action {
             playerCallback {
-                it.showDialog(TeleporterMainDialog.createDialog())
+                it.showDialog(TeleporterInfoDialog.createDialog(language, teleporter))
             }
         }
     }
 
-    private fun backToInfoButton(teleporter: Teleporter): ActionButton = actionButton {
-        label(TeleporterButtonTexts.backLabel)
-        tooltip(TeleporterButtonTexts.backToInfoTooltip)
-        action {
-            playerCallback {
-                it.showDialog(TeleporterInfoDialog.createDialog(teleporter))
+    private fun backToListButton(language: String, buttons: TeleporterButtonTexts): ActionButton =
+        actionButton {
+            label(buttons.backLabel)
+            tooltip(buttons.backToListTooltip)
+            action {
+                playerCallback {
+                    it.showDialog(TeleporterListDialog.createDialog(language))
+                }
             }
         }
-    }
-
-    private fun backToListButton(): ActionButton = actionButton {
-        label(TeleporterButtonTexts.backLabel)
-        tooltip(TeleporterButtonTexts.backToListTooltip)
-        action {
-            playerCallback {
-                it.showDialog(TeleporterListDialog.createDialog())
-            }
-        }
-    }
 }

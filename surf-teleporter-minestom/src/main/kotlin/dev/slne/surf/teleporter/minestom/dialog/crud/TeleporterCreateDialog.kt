@@ -1,45 +1,52 @@
 package dev.slne.surf.teleporter.minestom.dialog.crud
 
 import dev.slne.surf.teleporter.core.client.dialog.TeleporterActionType
-import dev.slne.surf.teleporter.core.client.dialog.TeleporterButtonTexts
 import dev.slne.surf.teleporter.core.client.dialog.TeleporterDialogTexts
 import dev.slne.surf.teleporter.core.client.teleporter.Teleporter
 import dev.slne.surf.teleporter.minestom.dialog.TeleporterDialog
 import dev.slne.surf.teleporter.minestom.dialog.TeleporterMainDialog
 import dev.slne.surf.teleporter.minestom.teleporter.toTeleporterPosition
+import net.minestom.server.dialog.Dialog
 import net.minestom.server.entity.Player
 import java.util.*
 
 object TeleporterCreateDialog {
     fun createDialog(
+        language: String,
         player: Player,
         teleporter: Teleporter? = null
-    ) = TeleporterDialog.create(
-        teleporter = teleporter ?: newTeleporter(player),
-        dialogHeader = TeleporterDialogTexts.createHeader
-    ) { teleporter ->
-        yes {
-            label(TeleporterButtonTexts.createTeleporterLabel)
-            tooltip(TeleporterButtonTexts.createConfirmTooltip)
+    ): Dialog {
+        val texts = TeleporterDialogTexts(language)
 
-            action {
-                customPlayerClick { content, player ->
-                    TeleporterDialog.handleConfirmation(
-                        player,
-                        content,
-                        TeleporterActionType.CREATE,
-                        teleporter
-                    )
+        return TeleporterDialog.create(
+            language = language,
+            teleporter = teleporter ?: newTeleporter(player),
+            dialogHeader = texts.createHeader
+        ) { teleporter ->
+            yes {
+                label(texts.buttons.createTeleporterLabel)
+                tooltip(texts.buttons.createConfirmTooltip)
+
+                action {
+                    customPlayerClick { content, player ->
+                        TeleporterDialog.handleConfirmation(
+                            language,
+                            player,
+                            content,
+                            TeleporterActionType.CREATE,
+                            teleporter
+                        )
+                    }
                 }
             }
-        }
 
-        no {
-            label(TeleporterButtonTexts.backLabel)
-            tooltip(TeleporterButtonTexts.cancelTooltip)
-            action {
-                playerCallback {
-                    it.showDialog(TeleporterMainDialog.createDialog())
+            no {
+                label(texts.buttons.backLabel)
+                tooltip(texts.buttons.cancelTooltip)
+                action {
+                    playerCallback {
+                        it.showDialog(TeleporterMainDialog.createDialog(language))
+                    }
                 }
             }
         }
